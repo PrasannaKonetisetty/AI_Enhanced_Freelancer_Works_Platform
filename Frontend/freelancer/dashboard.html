@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Freelancer Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+   <!--Header and logout button-->
+   <header class="topbar">
+        <a class="brand" href="/">
+            <img src="/assets/images/logo-dark.png"
+            alt="FreelancerWorks Logo">
+        </a>
+       <nav><span id="welcome"></span>
+           <button class="link-button" onclick="logout()">Logout</button>
+       </nav>
+    </header>
+
+    <main class="dashboard">
+        <!--Freelancer workspace heading-->
+        <h1>Freelancer workspace</h1>
+        <p>Manage your professional profile, portfolio and project applications.</p>
+        <div class="grid">
+        <!--grid groups the dashboard sections into a layout.-->
+
+            <!--profile section of Freelancer-->
+            <section class="panel">
+                <h2><img class="section-icon" src="/assets/icons/profile.png" alt="">
+                   My profile
+                </h2>
+                <form id="profile-form">
+                    <label>Professional headline<input id="headline"></label>
+                    <label>About me<textarea id="bio"></textarea></label>
+                    <label>Skills (comma separated)<input id="skills"></label>
+                    <label>Years of experience<input type="number" min="0" id="experience"></label>
+                    <label>Availability
+                        <select id="availability">
+                            <option>Available</option>
+                            <option>Part-time</option>
+                            <option>Unavailable</option>
+                        </select>
+                    </label>
+                    <label>Hourly rate<input type="number" min="0" step="0.01" id="rate"></label>
+                    <label>Preferred project categories (comma separated)<input id="preferred-categories"></label>
+                    <div class="two">
+                        <label>Preferred minimum project budget<input type="number" min="0" step="0.01" id="preferred-budget-min"></label>
+                        <label>Preferred maximum project budget<input type="number" min="0" step="0.01" id="preferred-budget-max"></label>
+                    </div>
+                    <button class="button">Save profile</button>
+                </form>
+                <p id="profile-message" class="message"></p>
+            </section>
+
+            <!--Add portfolio work section-->
+            <section class="panel">
+                <h2><img class="section-icon" src="/assets/icons/portfolio.png" alt="">Add portfolio work</h2>
+                <form id="portfolio-form">
+                    <label>Title<input id="port-title" required></label>
+                    <label>Description<textarea id="port-description"></textarea></label>
+                    <label>Technologies<input id="port-tech"></label>
+                    <label>Project URL<input type="url" id="port-url"></label>
+                    <button class="button">Add work</button>
+                </form>
+                <div id="portfolio-list"></div>
+            </section>
+
+            <!--Browse open projects section-->
+            <section class="panel wide">
+                <div class="section-heading">
+                    <h2><img class="section-icon" src="/assets/icons/projects.png" alt="">Browse open projects</h2>
+                    <input id="project-search" placeholder="Search projects or skills">
+                </div>
+                <div id="project-list"></div>
+            </section>
+
+            <!-- Phase 2: Generative AI and Agentic AI -->
+            <section class="panel wide">
+                <h2>AI Career Assistant</h2>
+                <p>Generate editable professional content and find projects using your saved profile.</p>
+                <div class="two">
+                    <button class="button" type="button" onclick="generateProfileSummary()">Generate profile summary</button>
+                    <button class="button" type="button" onclick="loadAIRecommendations()">Find matching projects</button>
+                </div>
+                <p id="ai-message" class="message"></p>
+                <div id="ai-summary"></div>
+                <div id="ai-recommendations"></div>
+                <div id="ai-proposal-area"></div>
+            </section>
+
+            <!--applications section-->
+            <section class="panel wide">
+                <h2><img class="section-icon" src="/assets/icons/applications.png" alt="">My applications</h2>
+                <div id="application-list"></div>
+            </section>
+        </div>
+</main>
+<script src="/js/api.js"></script>
+<script src="/js/freelancer.js"></script>
+<script src="/js/phase2-freelancer.js"></script>
+</body>
+</html>

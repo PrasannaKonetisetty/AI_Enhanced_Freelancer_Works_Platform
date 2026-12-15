@@ -1,0 +1,2 @@
+-- Foreign keys and uniqueness constraints are declared in create_tables.sql.
+-- This file documents the relationships for review and database-design discussion.

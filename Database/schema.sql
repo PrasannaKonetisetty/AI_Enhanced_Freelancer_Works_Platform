@@ -1,0 +1,9 @@
+-- Database name: freelancer_platform
+-- Run create_tables.sql after creating the database.
+-- Entity relationships:
+-- users 1:1 freelancer_profiles (when role=freelancer)
+-- users 1:1 client_profiles (when role=client)
+-- freelancer_profiles 1:M portfolios
+-- users(client) 1:M projects
+-- projects 1:M applications
+-- users(freelancer) 1:M applications

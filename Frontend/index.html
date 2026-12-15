@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freelancer Works | Phase 1</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!--Header and navigation bar-->  
+<header class="topbar">
+  <a class="brand" href="/">
+    <img src="/assets/images/logo-light.png" alt="FreelancerWorks Logo">
+  </a>
+  
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#auth">Get started</a>
+  </nav>
+</header>
+
+<!--Main welcome section-->
+<main class="hero">
+
+  <section class="hero-copy">
+    <p class="eyebrow">FREELANCER MARKETPLACE</p>
+    <h1>Find the right work.<br><span>Build your next chapter.</span></h1>
+    <p>Connect clients and freelancers through one simple project workspace.</p>
+    <a class="button" href="#auth">Get started</a>
+  </section>
+  <section class="hero-image">
+     <img src="/assets/images/homepage-hero.png"
+         alt="Freelancers working together">
+  </section>
+
+  
+  <section class="auth-card" id="auth">
+    <!--Login and registration card-->
+    <div class="tabs">
+      <button class="tab active" data-tab="login">Login</button>
+      <button class="tab" data-tab="register">Create account</button>
+    </div>
+
+    <!--Login form-->
+    <form id="login-form">
+      <h2>Welcome back</h2>
+      <label>Email<input type="email" id="login-email" required></label>
+      <label>Password<input type="password" id="login-password" required></label>
+      <button class="button full">Login</button>
+    </form>
+
+    <!--Registration form-->
+    <form id="register-form" class="hidden">
+      <h2>Create your account</h2>
+      <label>Full name<input id="reg-name" required minlength="2"></label>
+      <label>Email<input type="email" id="reg-email" required></label>
+      <label>Password<input type="password" id="reg-password" minlength="8" required></label>
+      <label>I am a
+        <select id="reg-role">
+            <option value="freelancer">Freelancer</option>
+            <option value="client">Client</option>
+        </select>
+      </label>
+      <button class="button full">Register</button>
+    </form>
+
+    <!--Authentication message-->
+    <p id="auth-message" class="message"></p>
+  </section>
+</main>
+
+<!--Features section-->
+<section id="features" class="features">
+
+  <article>
+    <b>For freelancers</b>
+    <p>Build a profile, showcase completed work, browse projects and track applications.</p>
+  </article>
+
+  <article>
+    <b>For clients</b>
+    <p>Publish projects, review applications and manage hiring decisions.</p>
+  </article>
+
+  <article>
+    <b>One connected platform</b>
+    <p>Profiles, projects and applications stay connected in one workspace.</p>
+  </article>
+
+</section>
+
+<!--JavaScript connections-->
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>

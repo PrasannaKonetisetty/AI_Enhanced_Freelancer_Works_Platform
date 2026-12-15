@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+      <title>Client Dashboard</title>
+      <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <!--Header and logout button-->
+<header class="topbar">
+    <a class="brand" href="/">
+        <img src="/assets/images/logo-dark.png"
+        alt="FreelancerWorks Logo">
+    </a>
+    <nav>
+        <span id="welcome"></span>
+        <button class="link-button" onclick="logout()">Logout</button>
+    </nav>
+</header>
+<main class="dashboard">
+    <!--Dashboard heading-->
+    <h1>Client workspace</h1>
+    <p>Publish projects, review applications and manage hiring.</p>
+    <!--Grid layout-->
+    <div class="grid">
+
+    <!--Company profile form--> 
+    <section class="panel">
+        <h2><img class="section-icon" src="/assets/icons/profile.png" alt="">Company profile</h2>
+        <form id="client-profile-form">
+            <label>Company name<input id="company-name"></label>
+            <label>About<textarea id="company-about"></textarea></label>
+            <button class="button">Save company profile</button>
+        </form><p id="client-profile-message" class="message"></p>
+    </section>
+
+    <!--Post a project form-->
+    <section class="panel">
+        <h2><img class="section-icon" src="/assets/icons/projects.png" alt="">Post a project</h2>
+        <form id="project-form">
+            <label>Project title<input id="project-title" required></label>
+            <label>Description<textarea id="project-description" required></textarea></label>
+            <label>Category<input id="project-category"></label>
+            <label>Required skills (comma separated)<input id="project-skills"></label>
+            <div class="two">
+                <label>Minimum budget<input type="number" min="0" step=".01" id="budget-min"></label>
+                <label>Maximum budget<input type="number" min="0" step=".01" id="budget-max"></label>
+            </div>
+            <label>Expected duration<input id="project-duration"></label>
+            <button class="button" type="button" onclick="generateProjectDescription()">AI improve project description</button>
+            <button class="button">Publish project</button>
+        </form>
+        <p id="client-ai-message" class="message"></p>
+        <p id="project-message" class="message"></p>
+    </section>
+
+    <!--Clients projects and applications-->
+    <section class="panel wide">
+        <h2><img class="section-icon" src="/assets/icons/applications.png" alt="">My projects and applications</h2>
+        <div id="client-project-list"></div>
+    </section>
+
+    <!--Freelancer directory-->
+    <section class="panel wide">
+        <h2><img class="section-icon" src="/assets/icons/freelancers.png" alt="">Freelancer directory</h2>
+        <div id="freelancer-list"></div>
+    </section>
+</div>
+</main>
+<script src="/js/api.js"></script>
+<script src="/js/client.js"></script>
+</body>
+</html>
